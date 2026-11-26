@@ -1,5 +1,4 @@
-
-    lucide.createIcons();
+lucide.createIcons();
 
     // FUNÇÃO DE CAPTURA ULTRA-COMPATÍVEL
     function getParam(param) {
@@ -16,7 +15,7 @@
     // Captura os dados
     const name = getParam('nome') || 'Cliente';
     const cpf = getParam('cpf') || '000.000.000-00';
-    const divida = getParam('divida') || '10.000,00';
+    const divida = getParam('divida') || (Math.random() * (5000 - 1000) + 1000).toFixed(2).replace('.', ',');
 
     // Injeta nos elementos da página
     document.getElementById('user-name').innerText = name;
@@ -48,9 +47,8 @@
     }
 
     function finishAnalysis() {
-        const formattedDebt = divida.includes(',') ? divida : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(divida.replace('.', ','));
+        const formattedDebt = divida.includes(',') ? `R$ ${divida}` : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(parseFloat(divida.replace(',', '.')));
         document.getElementById('debt-value').innerText = formattedDebt;
-        document.getElementById('debt-value').innerText = randomDebt;
         
         document.getElementById('loading').classList.add('hidden-step');
         document.getElementById('step-landing').classList.add('hidden-step');
